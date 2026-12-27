@@ -16,11 +16,13 @@ class Program
         //}
 
         string tradeURL = "http://raw.githubusercontent.com/tgibbons-css/CIS3285_Unit9_F24/refs/heads/master/SingleResponsibilityPrinciple/trades.txt";
+        string restfulURL = "https://unit9trader.azurewebsites.net/api/TradeData";
 
         ILogger logger = new ConsoleLogger();
         ITradeValidator tradeValidator = new SimpleTradeValidator(logger);
         //ITradeDataProvider tradeDataProvider = new StreamTradeDataProvider(tradeStream, logger);
-        ITradeDataProvider tradeDataProvider = new URLTradeDataProvider(tradeURL, logger);
+        //ITradeDataProvider tradeDataProvider = new URLTradeDataProvider(tradeURL, logger);
+        ITradeDataProvider tradeDataProvider = new RestfulTradeDataProvider(restfulURL, logger);
         ITradeMapper tradeMapper = new SimpleTradeMapper();
         ITradeParser tradeParser = new SimpleTradeParser(tradeValidator, tradeMapper);
         ITradeStorage tradeStorage = new AdoNetTradeStorage(logger);
